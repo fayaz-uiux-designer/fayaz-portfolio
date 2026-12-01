@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App flow · fayaz.portfolio</title>
+  <meta name="description" content="Case study: App flow, the path through an AI app in progress.">
+  <meta name="author" content="Fayaz">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts/dm-sans.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/case-study.css">
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-bar">
+      <a class="brand" href="../" aria-label="Fayaz — home">
+        <img src="../assets/images/logo.png" alt="" width="27" height="27">
+        <span>fayaz.</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../#work">Work</a>
+        <a href="../#about">About</a>
+        <a href="../#experience">Experience</a>
+        <a href="../#contact">Let’s talk ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="case">
+    <div class="case-layout">
+      <div class="case-side">
+        <a class="back-link" href="../">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+          Back
+        </a>
+        <nav class="case-nav" aria-label="On this page">
+          <a class="is-label" href="#overview">IN THIS PROJECT</a>
+          <a href="#challenge">The Challenge</a>
+          <a href="#flow">The flow</a>
+          <a href="#outcome">Outcome</a>
+        </nav>
+      </div>
+
+      <article>
+        <header class="case-hero" id="overview">
+          <p class="eyebrow">AI / App</p>
+          <h1>App flow</h1>
+          <figure class="hero-board is-empty" style="background:#dfebe8">
+            <p class="project-type">Project Type: Concept</p>
+          </figure>
+          <dl class="project-facts">
+            <div>
+              <dt>Duration</dt>
+              <dd>In progress</dd>
+            </div>
+            <div>
+              <dt>Category</dt>
+              <dd>AI / App</dd>
+            </div>
+            <div>
+              <dt>My Role</dt>
+              <dd>Product Designer</dd>
+            </div>
+          </dl>
+          <p class="case-intro">The path through the product. This page uses the same case-study structure as the other work, ready for the steps a person takes from the first action to a finished outcome.</p>
+        </header>
+
+        <section id="challenge">
+          <h2>The Challenge</h2>
+          <p>A useful app still fails if the path between steps is unclear. Each screen has to hand the person to the next one without making them relearn where they are.</p>
+        </section>
+
+        <section id="flow">
+          <h2>The flow</h2>
+          <p>Replace this section with the sequence: where the flow starts, the decision in the middle, and the screen that confirms the outcome.</p>
+        </section>
+
+        <section id="outcome">
+          <h2>Outcome</h2>
+          <p>A short path that stays understandable from the first tap to the last confirmation.</p>
+        </section>
+      </article>
+    </div>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-grid">
+        <h2 id="contact-title">Let’s make<br>something <span class="accent accent-regular">matter.</span></h2>
+        <div class="contact-copy">
+          <p class="contact-lead">Curious to see this further, or working on a product that needs the same kind of clarity?</p>
+          <p>I’d love to hear what you’re building and explore how thoughtful design could help.</p>
+          <a class="button" href="mailto:your-email@example.com?subject=Let%E2%80%99s%20collaborate">Let’s collaborate <span aria-hidden="true">↗</span></a>
+          <p class="email-note">Prefer email? <a href="mailto:your-email@example.com">Let’s talk directly.</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bar">
+      <a class="footer-brand" href="../">fayaz.</a>
+      <p>© 2026 Fayaz</p>
+      <nav aria-label="Footer">
+        <a href="../#work">Work</a>
+        <a href="../#about">About</a>
+        <a href="../#experience">Experience</a>
+        <a href="#overview">Back to top ↑</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js"></script>
+  <script>
+    (function () {
+      if (/\.html$/i.test(window.location.pathname)) {
+        var clean = window.location.pathname.replace(/\.html$/i, "");
+        window.history.replaceState(null, "", clean + window.location.search + window.location.hash);
+      }
+    })();
+
+    (function () {
+      var links = document.querySelectorAll(".case-nav a");
+      var sections = Array.prototype.map.call(links, function (link) {
+        return document.querySelector(link.getAttribute("href"));
+      });
+
+      function update() {
+        var marker = 140;
+        var current = 0;
+        sections.forEach(function (section, index) {
+          if (section && section.getBoundingClientRect().top <= marker) current = index;
+        });
+        links.forEach(function (link, index) {
+          link.classList.toggle("is-active", index === current);
+        });
+      }
+
+      update();
+      window.addEventListener("scroll", update, { passive: true });
+    })();
+  </script>
+</body>
+</html>
