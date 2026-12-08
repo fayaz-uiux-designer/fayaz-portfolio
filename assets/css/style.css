@@ -2410,3 +2410,80 @@ p b {
   align-items: center;
   gap: 5px;
 }
+
+.project-media--navy {
+  background: #0d0952;
+  border-radius: 20px;
+}
+
+.mock-zealit {
+  padding: 22px 16px;
+}
+
+.zealit-board {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) 78px;
+  gap: 8px;
+  width: min(100%, 500px);
+  min-height: 220px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #f4f7f8;
+  color: #303030;
+  font-size: 11px;
+}
+
+.zealit-side,
+.zealit-charges {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 10px;
+  border-radius: 8px;
+  background: #0d0952;
+  color: #fff;
+}
+
+.zealit-side p,
+.zealit-charges p,
+.zealit-main > p {
+  font-weight: 600;
+}
+
+.zealit-side span.is-on {
+  color: #02a4a9;
+}
+
+.zealit-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.zealit-route,
+.zealit-people {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zealit-route i {
+  flex: 1;
+  height: 2px;
+  background: #02a4a9;
+}
+
+.zealit-route span,
+.zealit-people span,
+.zealit-charges span {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #e7f6f6;
+}
+
+.zealit-charges span {
+  background: rgba(255, 255, 255, 0.12);
+}

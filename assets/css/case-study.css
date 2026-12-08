@@ -137,6 +137,15 @@
   font-weight: 500;
 }
 
+.zealit-banner img {
+  object-position: center;
+}
+
+.project-type.zealit-type {
+  position: static;
+  margin-top: 16px;
+}
+
 .hero-board img {
   width: 100%;
   height: auto;
@@ -429,7 +438,8 @@ ul {
   text-align: center;
 }
 
-#outcome {
+#outcome,
+#learnings {
   background-color: #176B59;
   margin-top: 50px;
   padding: 30px;
@@ -437,7 +447,10 @@ ul {
   color: white;
 }
 
-#outcome p, #outcome p b{
+#outcome p,
+#outcome p b,
+#learnings p,
+#learnings p b {
   color: white !important;
 }
 
@@ -503,6 +516,203 @@ ul {
   transform: translate(0, 0);
   width: 100%;
   height: 100%;
+}
+
+.zealit-cover {
+  min-height: 360px;
+  border-radius: 15px;
+  background: #0d0952;
+}
+
+.zealit-stage {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 150px;
+  gap: 12px;
+  min-height: 360px;
+  padding: 72px 28px 28px;
+  color: #303030;
+}
+
+.zealit-stage aside,
+.zealit-stage .zealit-workspace {
+  border-radius: 12px;
+  background: #fff;
+}
+
+.zealit-stage .zealit-nav,
+.zealit-stage .zealit-money {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 14px;
+  background: #120e62;
+  color: #fff;
+}
+
+.zealit-stage strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.zealit-stage .is-on {
+  color: #7fe3e4;
+}
+
+.zealit-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+}
+
+.zealit-workspace p {
+  margin: 0;
+  color: #0d0952;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.zealit-line,
+.zealit-pills {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.zealit-line i {
+  flex: 1;
+  height: 2px;
+  background: #02a4a9;
+}
+
+.zealit-line span,
+.zealit-pills span,
+.zealit-money span {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #e7f6f6;
+  color: #303030;
+  font-size: 13px;
+}
+
+.zealit-money span {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.compare {
+  width: 100%;
+  margin-top: 24px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.compare th,
+.compare td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.compare th {
+  font-weight: 500;
+}
+
+.compare td {
+  color: var(--muted);
+}
+
+.modules {
+  display: grid;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.modules article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 22px 22px 26px;
+  border-radius: 22px;
+  background: #eef1f0;
+}
+
+.module-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #d7f3e4;
+  color: var(--brand);
+}
+
+.module-icon svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.modules h3 {
+  margin: 6px 0 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.case article .modules p {
+  max-width: none;
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.zealit-swatches {
+  flex-wrap: wrap;
+}
+
+.zealit-swatches span {
+  width: auto;
+  height: auto;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.zealit-swatches span.is-light {
+  color: #303030;
+}
+
+@media (min-width: 700px) {
+  .modules {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .zealit-stage {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .case-nav.case-nav--doc {
+    gap: 14px;
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+    font-size: 16px;
+    line-height: 1.35;
+  }
 }
 
 .button-86:active::after {
