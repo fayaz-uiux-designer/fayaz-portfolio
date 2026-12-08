@@ -287,6 +287,19 @@
           </ul>
           <p>Four decisions shaped the redesign, combining the user problem, design response, implementation, and intended
             benefit.</p>
+          <div class="ba">
+            <div class="ba-stage" data-ba>
+              <img class="ba-after" src="../assets/images/zealit-after.jpg" alt="After: the web booking workspace" width="1312" height="738">
+              <div class="ba-before">
+                <img src="../assets/images/zealit-before.jpg" alt="Before: the Windows booking form" width="1024" height="576">
+              </div>
+              <span class="ba-tag ba-tag--before">Before</span>
+              <span class="ba-tag ba-tag--after">After</span>
+              <button class="ba-handle" type="button" role="slider" aria-label="Drag to compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+                <span aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
         </section>
 
         <section id="decisions">
@@ -352,32 +365,9 @@
           <h2>Visual Design System</h2>
           <p>The visual system combines a restrained enterprise palette, clear typography, and repeatable interface
             patterns to make dense logistics information easier to scan.</p>
-          <div class="system">
-            <div>
-              <p class="system-label">Color palette</p>
-              <div class="swatches zealit-swatches">
-                <span style="background:#02A4A9">Teal #02A4A9</span>
-                <span style="background:#0D0952">Navy #0D0952</span>
-                <span class="is-light" style="background:#FFB231">Yellow #FFB231</span>
-                <span style="background:#303030">Dark grey #303030</span>
-                <span class="is-light" style="background:#d9d9d9">Medium grey #686868</span>
-              </div>
-            </div>
-            <div>
-              <p class="system-label">Typography</p>
-              <p class="type-sample">Poppins <small>Headings and hierarchy</small></p>
-              <p class="type-sample">Manrope <small>Supporting text</small></p>
-            </div>
-            <div>
-              <p class="system-label">Core UI elements</p>
-              <div class="component-row">
-                <span class="mini-button">Add transhipment</span>
-                <span class="mini-chip">Rate</span>
-                <span class="mini-chip">Cost</span>
-                <span class="mini-balance">Profit</span>
-              </div>
-            </div>
-          </div>
+          <figure class="system-board">
+            <img src="../assets/images/zealit-type-color.jpg" alt="Typography and color guide: Poppins, type styles, and the Zealit palette" width="1024" height="576">
+          </figure>
           <ul>
             <li>Persistent left sidebar, nested menu items, and a global top bar.</li>
             <li>Booking header grouping party, service type, sales person, and rate reference.</li>
@@ -549,6 +539,57 @@
 
       update();
       window.addEventListener("scroll", update, { passive: true });
+    })();
+
+    (function () {
+      var root = document.querySelector("[data-ba]");
+      if (!root) return;
+      var before = root.querySelector(".ba-before");
+      var beforeImg = before.querySelector("img");
+      var handle = root.querySelector(".ba-handle");
+      var dragging = false;
+
+      function sizeImage() {
+        beforeImg.style.width = root.clientWidth + "px";
+        beforeImg.style.height = root.clientHeight + "px";
+      }
+
+      function setAt(clientX) {
+        var rect = root.getBoundingClientRect();
+        var x = Math.min(Math.max(clientX - rect.left, 0), rect.width);
+        var pct = rect.width ? (x / rect.width) * 100 : 50;
+        before.style.width = pct + "%";
+        handle.style.left = pct + "%";
+        handle.setAttribute("aria-valuenow", String(Math.round(pct)));
+      }
+
+      sizeImage();
+      window.addEventListener("resize", sizeImage);
+
+      root.addEventListener("pointerdown", function (event) {
+        dragging = true;
+        root.setPointerCapture(event.pointerId);
+        setAt(event.clientX);
+      });
+      root.addEventListener("pointermove", function (event) {
+        if (!dragging) return;
+        setAt(event.clientX);
+      });
+      function stop() { dragging = false; }
+      root.addEventListener("pointerup", stop);
+      root.addEventListener("pointercancel", stop);
+
+      handle.addEventListener("keydown", function (event) {
+        var current = Number(handle.getAttribute("aria-valuenow"));
+        if (event.key === "ArrowLeft") current -= 5;
+        else if (event.key === "ArrowRight") current += 5;
+        else return;
+        event.preventDefault();
+        current = Math.min(100, Math.max(0, current));
+        before.style.width = current + "%";
+        handle.style.left = current + "%";
+        handle.setAttribute("aria-valuenow", String(current));
+      });
     })();
   </script>
 </body>
