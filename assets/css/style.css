@@ -796,7 +796,7 @@ ol {
 }
 
 .work-col {
-  display: flex;
+  display: contents;
   flex-direction: column;
   gap: 72px;
 }

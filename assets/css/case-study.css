@@ -484,7 +484,7 @@ ul {
   user-select: none;
   -webkit-user-select: none;
   touch-action: manipulation;
-  margin-top:30px
+  margin-top: 30px
 }
 
 .button-86::after,
@@ -774,8 +774,13 @@ ul {
   pointer-events: none;
 }
 
-.ba-tag--before { left: 16px; }
-.ba-tag--after { right: 16px; }
+.ba-tag--before {
+  left: 16px;
+}
+
+.ba-tag--after {
+  right: 16px;
+}
 
 .ba-handle {
   position: absolute;
@@ -849,4 +854,19 @@ ul {
 .button-86:active::after {
   transition: 0s;
   transform: translate(0, 5%);
+}
+
+.final-ui-img {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.final-ui-card-img {
+  width: 49%;
+  height: 100%;
+}
+.final-ui-card-img img {
+  height: fit-content;
+  border-radius: 5px;
 }
