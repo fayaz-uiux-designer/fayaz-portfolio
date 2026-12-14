@@ -393,7 +393,7 @@
       var dx = event.clientX - startX;
       if (Math.abs(dx) < 8) return;
       event.preventDefault();
-      active.style.transform = "translateX(" + dx + "px) rotate(" + (dx / 30) + "deg)";
+      active.style.transform = "translateX(" + dx + "px) rotate(" + (-5 + dx / 30) + "deg)";
     }, { passive: false });
 
     window.addEventListener("pointerup", function (event) {

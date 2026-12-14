@@ -1838,7 +1838,7 @@ blockquote {
 .stack-card[data-place="0"] {
   z-index: 4;
   opacity: 1;
-  transform: translateX(0) scale(1);
+  transform: translateX(0) scale(1) rotate(-5deg);
 }
 
 .stack-card[data-place="1"] {
