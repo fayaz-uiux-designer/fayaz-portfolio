@@ -14,12 +14,12 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="./assets/icons/favicon.ico" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/fonts/dm-sans.css">
+  <link rel="stylesheet" href="./assets/vendor/fontawesome/css/fontawesome.min.css">
+  <link rel="stylesheet" href="./assets/vendor/fontawesome/css/brands.min.css">
   <link rel="stylesheet" href="./assets/css/style.css">
-  <!-- Icons -->
-  <script src="https://kit.fontawesome.com/494b7db5ff.js" crossorigin="anonymous"></script>
 </head>
 
-<body>
+<body class="home">
   <a class="skip-link" href="#work">Skip to content</a>
   <header class="site-header">
     <div class="header-bar">
@@ -333,216 +333,85 @@
       </div>
     </section>
 
-    <section id="approach" class="approach" aria-labelledby="approach-title">
-      <div class="approach-grid">
-        <div class="approach-intro">
-          <p class="eyebrow eyebrow-mint reveal">How I think</p>
-          <h2 id="approach-title">
-            <span class="rise">Less <br class="xl-only">friction.</span>
-            <span class="rise accent-mint">More <br class="xl-only">meaning.</span>
-          </h2>
-          <span class="short-rule" aria-hidden="true"></span>
-          <p class="reveal approach-lede">I approach design with a clear process and a simple belief: understand people,
-            remove unnecessary effort, and craft experiences that feel natural and intentional.</p>
+    <section id="approach" class="approach approach--notes" aria-labelledby="approach-title">
+      <div class="notes-wrap">
+        <div class="notes-panel">
+          <div class="notes-head">
+            <p class="eyebrow">Approach</p>
+            <h2 id="approach-title">How I <span class="accent accent-regular">think.</span></h2>
+            <p>I approach design with a clear process and a simple belief: understand people, remove unnecessary
+              effort, and craft experiences that feel natural and intentional.</p>
+          </div>
+          <ol class="note-row">
+            <li class="note note--pink">
+              <span class="pin" aria-hidden="true"></span>
+              <div class="note-shell">
+                <div class="note-card">
+                  <p class="note-no">01</p>
+                  <h3>Understand</h3>
+                  <p class="note-kicker">Start with clarity.</p>
+                  <p>I look at the people, the problem, and the real context before choosing a direction.</p>
+                  <ul>
+                    <li>Understand users and their goals</li>
+                    <li>Identify key problems and opportunities</li>
+                    <li>Define a clear direction for the solution</li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+            <li class="note note--green">
+              <span class="pin" aria-hidden="true"></span>
+              <div class="note-shell">
+                <div class="note-card">
+                  <p class="note-no">02</p>
+                  <h3>Explore</h3>
+                  <p class="note-kicker">Turn insights into ideas.</p>
+                  <p>I sketch options, map flows, and test prototypes to find the right direction.</p>
+                  <ul>
+                    <li>Ideate and sketch multiple solutions</li>
+                    <li>Map user flows and information architecture</li>
+                    <li>Create prototypes and test them with feedback</li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+            <li class="note note--yellow">
+              <span class="pin" aria-hidden="true"></span>
+              <div class="note-shell">
+                <div class="note-card">
+                  <p class="note-no">03</p>
+                  <h3>Design</h3>
+                  <p class="note-kicker">Make it simple and consistent.</p>
+                  <p>I shape clear interfaces with a consistent system that works across devices.</p>
+                  <ul>
+                    <li>Design clean and intuitive interfaces</li>
+                    <li>Use a consistent design system</li>
+                    <li>Consider accessibility and different devices</li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+            <li class="note note--blue">
+              <span class="pin" aria-hidden="true"></span>
+              <div class="note-shell">
+                <div class="note-card">
+                  <p class="note-no">04</p>
+                  <h3>Refine</h3>
+                  <p class="note-kicker">Polish the details.</p>
+                  <p>I use feedback to refine the details, then hand off a system ready to build.</p>
+                  <ul>
+                    <li>Validate with feedback and iterate</li>
+                    <li>Refine details for a seamless experience</li>
+                    <li>Hand off materials for development</li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+          </ol>
         </div>
-
-        <ol class="steps">
-          <li>
-            <p class="step-no reveal">01</p>
-            <span class="tick" aria-hidden="true"></span>
-            <h3 class="reveal">Understand</h3>
-            <p class="step-kicker reveal">Start with clarity.</p>
-            <p class="step-copy reveal">I take time to understand the problem, user needs, and real context. I ask the
-              right questions to uncover what truly matters.</p>
-            <div class="sketch sketch-notes reveal" aria-hidden="true">
-              <div class="notepad">
-                <ul>
-                  <li><span></span>Who is this for?</li>
-                  <li><span></span>What problem are they facing?</li>
-                  <li><span></span>What is the real goal?</li>
-                  <li><span></span>What can be simpler?</li>
-                </ul>
-              </div>
-              <p>From questions</p>
-            </div>
-            <ul class="step-list">
-              <li class="reveal">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                  <path d="M16 3.128a4 4 0 0 1 0 7.744"></path>
-                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                  <circle cx="9" cy="7" r="4"></circle>
-                </svg>
-                <span>Understand users and their goals</span>
-              </li>
-              <li class="reveal">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="m21 21-4.34-4.34"></path>
-                  <circle cx="11" cy="11" r="8"></circle>
-                </svg>
-                <span>Identify key problems and opportunities</span>
-              </li>
-              <li class="reveal">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z">
-                  </path>
-                  <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
-                  <path d="M10 9H8"></path>
-                  <path d="M16 13H8"></path>
-                  <path d="M16 17H8"></path>
-                </svg>
-                <span>Gather insights from real context (not just assumptions)</span>
-              </li>
-              <li class="reveal">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <path d="M22 12h-4"></path>
-                  <path d="M6 12H2"></path>
-                  <path d="M12 6V2"></path>
-                  <path d="M12 22v-4"></path>
-                </svg>
-                <span>Define a clear direction for the solution</span>
-              </li>
-            </ul>
-          </li>
-
-          <li>
-            <p class="step-no reveal">02</p>
-            <span class="tick" aria-hidden="true"></span>
-            <h3 class="reveal">Explore</h3>
-            <p class="step-kicker reveal">Turn insights into ideas.</p>
-            <p class="step-copy reveal">I explore multiple possibilities, map user flows, and quickly test ideas through
-              sketches and prototypes to find the right direction.</p>
-            <div class="sketch sketch-flow reveal" aria-hidden="true">
-              <div class="flow-row">
-                <div class="wire">
-                  <span class="wire-bar"></span>
-                  <span></span><span></span><span></span><span></span>
-                </div>
-                <span class="flow-arrow">→</span>
-                <div class="screen">
-                  <p>● Home</p>
-                  <div><i></i><b></b></div>
-                  <div><i></i><b></b></div>
-                  <div class="is-on"><i></i><b></b></div>
-                  <div><i></i><b></b></div>
-                </div>
-              </div>
-              <p class="flow-caption">From ideas <span></span> To usable flows</p>
-            </div>
-            <ul class="step-list">
-              <li class="reveal">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5">
-                  </path>
-                  <path d="M9 18h6"></path>
-                  <path d="M10 22h4"></path>
-                </svg>
-                <span>Ideate and sketch multiple solutions</span>
-              </li>
-              <li class="reveal">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="18" r="3"></circle>
-                  <circle cx="6" cy="6" r="3"></circle>
-                  <circle cx="18" cy="6" r="3"></circle>
-                  <path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"></path>
-                  <path d="M12 12v3"></path>
-                </svg>
-                <span>Map user flows and information architecture</span>
-              </li>
-              <li class="reveal">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect width="20" height="14" x="2" y="3" rx="2"></rect>
-                  <path d="M8 21h8"></path>
-                  <path d="M12 17v4"></path>
-                </svg>
-                <span>Create low to high-fidelity prototypes</span>
-              </li>
-              <li class="reveal">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="m16 11 2 2 4-4"></path>
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="9" cy="7" r="4"></circle>
-                </svg>
-                <span>Validate with feedback and iterate</span>
-              </li>
-            </ul>
-          </li>
-
-          <li>
-            <p class="step-no reveal">03</p>
-            <span class="tick" aria-hidden="true"></span>
-            <h3 class="reveal">Design</h3>
-            <p class="step-kicker reveal">Make it simple and consistent.</p>
-            <p class="step-copy reveal">I craft clean, intuitive interfaces with thoughtful details. I focus on
-              consistency, accessibility, and real-world usability across devices.</p>
-            <div class="sketch sketch-system reveal" aria-hidden="true">
-              <div>
-                <p class="tiny">Color</p>
-                <div class="swatches">
-                  <span style="background:#192723"></span>
-                  <span style="background:#5fae8c"></span>
-                  <span style="background:#9fd4b8"></span>
-                  <span style="background:#e2a85f"></span>
-                </div>
-              </div>
-              <div class="system-grid">
-                <div class="system-card">
-                  <p class="tiny">Typography</p>
-                  <p class="aa">Aa</p>
-                  <span class="bar"></span>
-                </div>
-                <div class="system-card">
-                  <p class="tiny">Components</p>
-                  <span class="mini-btn">Button</span>
-                  <span class="mini-input">Text input</span>
-                  <span class="toggle"><i></i></span>
-                </div>
-              </div>
-            </div>
-            <ul class="step-list">
-              <li class="reveal">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M13 21h8"></path>
-                  <path
-                    d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z">
-                  </path>
-                </svg>
-                <span>Design clean and intuitive interfaces</span>
-              </li>
-              <li class="reveal">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect width="7" height="7" x="3" y="3" rx="1"></rect>
-                  <rect width="7" height="7" x="14" y="3" rx="1"></rect>
-                  <rect width="7" height="7" x="14" y="14" rx="1"></rect>
-                  <rect width="7" height="7" x="3" y="14" rx="1"></rect>
-                </svg>
-                <span>Use consistent design systems</span>
-              </li>
-              <li class="reveal">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="16" cy="4" r="1"></circle>
-                  <path d="m18 19 1-7-6 1"></path>
-                  <path d="m5 8 3-3 5.5 3-2.36 3.5"></path>
-                  <path d="M4.24 14.5a5 5 0 0 0 6.88 6"></path>
-                  <path d="M13.76 17.5a5 5 0 0 0-6.88-6"></path>
-                </svg>
-                <span>Consider accessibility and different devices</span>
-              </li>
-              <li class="reveal">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <path d="m16 9-5.5 5.5L8 12"></path>
-                </svg>
-                <span>Refine details for a polished, seamless experience</span>
-              </li>
-            </ul>
-          </li>
-        </ol>
       </div>
     </section>
+
 
     <section id="about" class="section about" aria-labelledby="about-title">
       <div class="about-copy">
@@ -588,7 +457,7 @@
       </figure>
     </section>
 
-    <section id="contact" class="contact" aria-labelledby="contact-title">
+    <!-- <section id="contact" class="contact" aria-labelledby="contact-title">
       <div class="contact-grid">
         <h2 id="contact-title" class="reveal">Let’s make<br>something <span class="accent accent-regular">matter.</span>
         </h2>
@@ -602,19 +471,52 @@
           <p class="email-note">Prefer email? <a href="mailto:your-email@example.com">Let’s talk directly.</a></p>
         </div>
       </div>
-    </section>
+    </section> -->
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-bar">
-      <a class="footer-brand" href="#top">fayaz.</a>
-      <p>© 2026 Fayaz</p>
-      <nav aria-label="Footer">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#top">Back to top ↑</a>
-      </nav>
+  <footer class="site-footer site-footer--scene">
+    <div class="footer-scene">
+      <div class="footer-intro">
+        <a class="footer-brand" href="#top">
+          <img src="assets/images/logo.png" alt="" width="27" height="27">
+          <span>Rasim</span>
+        </a>
+        <p>Thoughtful digital experiences that make complex things easier to understand and use.</p>
+      </div>
+      <div class="footer-cols">
+        <nav class="footer-social" aria-label="Social media">
+          <h2>Social media</h2>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+            LinkedIn
+          </a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            Instagram
+          </a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+            Facebook
+          </a>
+          <a href="https://x.com/" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+            Twitter
+          </a>
+        </nav>
+        <nav aria-label="Studio">
+          <h2>Studio</h2>
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#approach">How I think</a>
+        </nav>
+        <nav class="footer-contact" aria-label="Contact">
+          <h2>Contact</h2>
+          <a class="button"
+            href="mailto:your-email@example.com?subject=Let%E2%80%99s%20collaborate&amp;body=Hi%20Fayaz%2C%0A%0AI%E2%80%99d%20love%20to%20collaborate%20with%20you.%0A%0AAbout%20me%20%2F%20my%20company%3A%0A%0AProject%20or%20idea%3A%0A%0ALink%20to%20share%20(brief%2C%20file%2C%20site)%3A%0A%0ATimeline%3A%0A%0AThanks!">Let’s
+            collaborate <span aria-hidden="true">↗</span></a>
+          <p class="email-note">Prefer email? <a href="mailto:your-email@example.com">Let’s talk directly.</a></p>
+        </nav>
+      </div>
     </div>
   </footer>
 

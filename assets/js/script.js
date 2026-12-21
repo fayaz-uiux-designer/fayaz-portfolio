@@ -112,7 +112,7 @@
       if (index > 0) el.style.transitionDelay = Math.min(index, 5) * 90 + "ms";
     });
 
-    var nodes = document.querySelectorAll(".reveal, .approach");
+    var nodes = document.querySelectorAll(".reveal");
     if (!nodes.length) return;
 
     if (reduceMotion || !("IntersectionObserver" in window)) {
@@ -445,8 +445,144 @@
     });
   }
 
+  function hangThenDrop() {
+    var section = document.querySelector(".approach--notes");
+    if (!section) return;
+
+    var shells = section.querySelectorAll(".note-shell");
+    var feels = [
+      { gravity: 5600, restitution: 0.42, spin: 22, tilt: -6, settle: 70, delay: 0, angle: -14, x: -10 },
+      { gravity: 3000, restitution: 0.62, spin: -36, tilt: 10, settle: 46, delay: 120, angle: 11, x: 14 },
+      { gravity: 5000, restitution: 0.28, spin: 12, tilt: -3, settle: 110, delay: 200, angle: -8, x: -6 },
+      { gravity: 2400, restitution: 0.7, spin: -48, tilt: 12, settle: 38, delay: 70, angle: 15, x: 10 }
+    ];
+
+    function landingSpots() {
+      var floor = section.getBoundingClientRect().bottom - 72;
+      return Array.prototype.map.call(shells, function (shell) {
+        var rect = shell.getBoundingClientRect();
+        return Math.max(28, floor - rect.bottom);
+      });
+    }
+
+    function parkCards(spots) {
+      shells.forEach(function (shell, index) {
+        var feel = feels[index];
+        shell.style.translate = feel.x + "px " + Math.round(spots[index]) + "px";
+        shell.style.rotate = feel.angle + "deg";
+      });
+    }
+
+    function bounceCard(shell, distance, feel) {
+      window.setTimeout(function () {
+        var y = 0;
+        var speed = 40;
+        var angle = 0;
+        var spin = feel.spin;
+        var hits = 0;
+        var settling = false;
+        var last = performance.now();
+
+        function frame(now) {
+          var dt = Math.min(0.02, (now - last) / 1000);
+          last = now;
+
+          if (!settling) {
+            speed += feel.gravity * dt;
+            y += speed * dt;
+            angle += spin * dt;
+            if (y >= distance) {
+              y = distance;
+              hits += 1;
+              speed = -Math.abs(speed) * feel.restitution;
+              spin = -spin * 0.35 + feel.tilt;
+              if (hits >= 5 || Math.abs(speed) < 90) settling = true;
+            }
+          } else {
+            spin += (feel.angle - angle) * feel.settle * dt;
+            spin *= Math.pow(0.04, dt);
+            angle += spin * dt;
+            speed += (distance - y) * 420 * dt;
+            speed *= Math.pow(0.05, dt);
+            y += speed * dt;
+            if (Math.abs(feel.angle - angle) < 0.25 && Math.abs(spin) < 0.4 && Math.abs(distance - y) < 0.6 && Math.abs(speed) < 8) {
+              shell.style.translate = feel.x + "px " + distance.toFixed(1) + "px";
+              shell.style.rotate = feel.angle + "deg";
+              return;
+            }
+          }
+
+          var slide = feel.x * Math.min(1, y / Math.max(distance, 1));
+          shell.style.translate = slide.toFixed(1) + "px " + y.toFixed(1) + "px";
+          shell.style.rotate = angle.toFixed(2) + "deg";
+          requestAnimationFrame(frame);
+        }
+
+        requestAnimationFrame(frame);
+      }, feel.delay);
+    }
+
+    var phone = window.matchMedia("(max-width: 899px)");
+
+    function clearDrop() {
+      section.classList.remove("is-dropped");
+      shells.forEach(function (shell) {
+        shell.style.translate = "";
+        shell.style.rotate = "";
+      });
+    }
+
+    if (reduceMotion) {
+      section.classList.add("is-hanging");
+      if (!phone.matches) {
+        section.classList.add("is-dropped");
+        parkCards(landingSpots());
+      }
+      return;
+    }
+
+    var hanging = false;
+    var dropped = false;
+
+    function drop() {
+      if (phone.matches || dropped) return;
+      dropped = true;
+      var spots = landingSpots();
+      section.classList.add("is-dropped");
+      shells.forEach(function (shell, index) {
+        bounceCard(shell, spots[index], feels[index]);
+      });
+    }
+
+    function update() {
+      var rect = section.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var visible = rect.top < vh * 0.82 && rect.bottom > 80;
+      if (!visible) return;
+
+      if (!hanging) {
+        hanging = true;
+        section.classList.add("is-hanging");
+        if (!phone.matches && rect.top < vh * 0.55) window.setTimeout(drop, 700);
+        return;
+      }
+
+      if (!phone.matches && rect.top < vh * 0.55) drop();
+    }
+
+    phone.addEventListener("change", function () {
+      if (!phone.matches) return;
+      dropped = false;
+      clearDrop();
+    });
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+  }
+
   typeRoles();
   revealOnScroll();
+  hangThenDrop();
   navSpy();
   workTabs();
   graphicLightbox();
