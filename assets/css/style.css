@@ -2277,6 +2277,16 @@ blockquote {
   mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 36%, transparent 78%);
 }
 
+body:not(.home) .site-footer--scene {
+  background-color: var(--paper);
+}
+
+body:not(.home) .site-footer--scene::before {
+  background:
+    linear-gradient(180deg, var(--paper) 0%, rgba(245, 244, 238, 0.72) 16%, rgba(211, 225, 215, 0.28) 46%, rgba(211, 225, 215, 0) 78%),
+    url("../images/footer image.webp") center 70% / cover no-repeat;
+}
+
 .footer-scene,
 .footer-copy {
   position: relative;
