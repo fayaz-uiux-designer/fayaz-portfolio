@@ -1464,7 +1464,7 @@ body.home .site-header {
   width: 104px;
   height: 104px;
   transform: translateX(-73%);
-  background: url("../images/pin.png") center / contain no-repeat;
+  background: url("../images/pin.webp") center / contain no-repeat;
   pointer-events: none;
 }
 
@@ -2266,7 +2266,7 @@ blockquote {
 .site-footer--scene::before {
   background:
     linear-gradient(180deg, #E9F3ED 0%, rgba(233, 243, 237, 0.72) 16%, rgba(211, 225, 215, 0.28) 46%, rgba(211, 225, 215, 0) 78%),
-    url("../images/footer image.png") center 70% / cover no-repeat;
+    url("../images/footer image.webp") center 70% / cover no-repeat;
 }
 
 .site-footer--scene::after {
