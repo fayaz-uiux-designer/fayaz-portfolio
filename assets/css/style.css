@@ -1234,9 +1234,16 @@ body.home .site-header {
 
 .timeline li {
   display: grid;
+  width: 100%;
   gap: 12px;
   padding: 36px 0;
   border-top: 1px solid var(--line);
+}
+
+.timeline li > div {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .timeline li:first-child {
@@ -1279,7 +1286,8 @@ body.home .site-header {
 
 .timeline li p:not(.period):not(.org):not(.focus) {
   margin-top: 8px;
-  max-width: 56ch;
+  width: 100%;
+  max-width: none;
 }
 
 .focus {
@@ -2601,8 +2609,7 @@ body:not(.home) .site-footer--scene::before {
   }
 
   .timeline li {
-    grid-template-columns: 190px minmax(0, 1fr);
-    gap: 40px;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .orbit-side {
