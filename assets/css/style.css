@@ -1240,7 +1240,7 @@ body.home .site-header {
   border-top: 1px solid var(--line);
 }
 
-.timeline li > div {
+.timeline li>div {
   width: 100%;
   max-width: 100%;
   min-width: 0;
@@ -1453,10 +1453,21 @@ body.home .site-header {
   rotate: 0deg;
 }
 
-.approach--notes.is-hanging .note:nth-child(1) .note-shell { animation: hang-a 3.4s ease-in-out infinite; }
-.approach--notes.is-hanging .note:nth-child(2) .note-shell { animation: hang-b 3.8s ease-in-out infinite; }
-.approach--notes.is-hanging .note:nth-child(3) .note-shell { animation: hang-c 3.1s ease-in-out infinite; }
-.approach--notes.is-hanging .note:nth-child(4) .note-shell { animation: hang-d 4.1s ease-in-out infinite; }
+.approach--notes.is-hanging .note:nth-child(1) .note-shell {
+  animation: hang-a 3.4s ease-in-out infinite;
+}
+
+.approach--notes.is-hanging .note:nth-child(2) .note-shell {
+  animation: hang-b 3.8s ease-in-out infinite;
+}
+
+.approach--notes.is-hanging .note:nth-child(3) .note-shell {
+  animation: hang-c 3.1s ease-in-out infinite;
+}
+
+.approach--notes.is-hanging .note:nth-child(4) .note-shell {
+  animation: hang-d 4.1s ease-in-out infinite;
+}
 
 .approach--notes.is-dropped .note:nth-child(n) .note-shell {
   animation: none;
@@ -1477,23 +1488,51 @@ body.home .site-header {
 }
 
 @keyframes hang-a {
-  0%, 100% { rotate: -6deg; }
-  50% { rotate: -1deg; }
+
+  0%,
+  100% {
+    rotate: -6deg;
+  }
+
+  50% {
+    rotate: -1deg;
+  }
 }
 
 @keyframes hang-b {
-  0%, 100% { rotate: 5deg; }
-  50% { rotate: 1deg; }
+
+  0%,
+  100% {
+    rotate: 5deg;
+  }
+
+  50% {
+    rotate: 1deg;
+  }
 }
 
 @keyframes hang-c {
-  0%, 100% { rotate: -4deg; }
-  50% { rotate: 1deg; }
+
+  0%,
+  100% {
+    rotate: -4deg;
+  }
+
+  50% {
+    rotate: 1deg;
+  }
 }
 
 @keyframes hang-d {
-  0%, 100% { rotate: 6deg; }
-  50% { rotate: 2deg; }
+
+  0%,
+  100% {
+    rotate: 6deg;
+  }
+
+  50% {
+    rotate: 2deg;
+  }
 }
 
 .note-shell {
@@ -1509,10 +1548,21 @@ body.home .site-header {
   padding: 16px 14px 18px;
 }
 
-.note--pink .note-card { background: var(--mint); }
-.note--green .note-card { background: var(--sage); }
-.note--yellow .note-card { background: #d5ebdf; }
-.note--blue .note-card { background: #e7f2ea; }
+.note--pink .note-card {
+  background: var(--mint);
+}
+
+.note--green .note-card {
+  background: var(--sage);
+}
+
+.note--yellow .note-card {
+  background: #d5ebdf;
+}
+
+.note--blue .note-card {
+  background: #e7f2ea;
+}
 
 .note-no {
   font-size: 42px;
@@ -1524,7 +1574,9 @@ body.home .site-header {
 .note--pink .note-no,
 .note--green .note-no,
 .note--yellow .note-no,
-.note--blue .note-no { color: var(--brand) !important; }
+.note--blue .note-no {
+  color: var(--brand) !important;
+}
 
 .note-card h3 {
   margin: 8px 0 0;
@@ -1581,14 +1633,26 @@ body.home .site-header {
 }
 
 @media (max-width: 899px) {
+
   .approach--notes.is-hanging .note:nth-child(1) .note-shell,
-  .approach--notes.is-dropped .note:nth-child(1) .note-shell { animation: hang-a 3.4s ease-in-out infinite; }
+  .approach--notes.is-dropped .note:nth-child(1) .note-shell {
+    animation: hang-a 3.4s ease-in-out infinite;
+  }
+
   .approach--notes.is-hanging .note:nth-child(2) .note-shell,
-  .approach--notes.is-dropped .note:nth-child(2) .note-shell { animation: hang-b 3.8s ease-in-out infinite; }
+  .approach--notes.is-dropped .note:nth-child(2) .note-shell {
+    animation: hang-b 3.8s ease-in-out infinite;
+  }
+
   .approach--notes.is-hanging .note:nth-child(3) .note-shell,
-  .approach--notes.is-dropped .note:nth-child(3) .note-shell { animation: hang-c 3.1s ease-in-out infinite; }
+  .approach--notes.is-dropped .note:nth-child(3) .note-shell {
+    animation: hang-c 3.1s ease-in-out infinite;
+  }
+
   .approach--notes.is-hanging .note:nth-child(4) .note-shell,
-  .approach--notes.is-dropped .note:nth-child(4) .note-shell { animation: hang-d 4.1s ease-in-out infinite; }
+  .approach--notes.is-dropped .note:nth-child(4) .note-shell {
+    animation: hang-d 4.1s ease-in-out infinite;
+  }
 }
 
 @media (min-width: 900px) {
@@ -1599,6 +1663,7 @@ body.home .site-header {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .note,
   .note-shell,
   .approach--notes.is-hanging .note,
@@ -2310,6 +2375,7 @@ body:not(.home) .site-footer--scene::before {
 
 .footer-scene {
   display: flex;
+
   gap: 40px;
 }
 
@@ -2629,6 +2695,16 @@ body:not(.home) .site-footer--scene::before {
   .footer-bar p {
     justify-self: center;
   }
+
+  .footer-scene {
+    flex-direction: column;
+  }
+  .flow div{
+    flex-direction: column;
+  }
+  .final-ui-card-img{
+    width: 100%;
+  }
 }
 
 @media (min-width: 768px) {
@@ -2918,7 +2994,7 @@ p b {
 
 .zealit-side p,
 .zealit-charges p,
-.zealit-main > p {
+.zealit-main>p {
   font-weight: 600;
 }
 
