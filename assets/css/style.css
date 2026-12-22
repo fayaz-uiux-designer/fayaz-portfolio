@@ -2314,23 +2314,26 @@ body:not(.home) .site-footer--scene::before {
 }
 
 .footer-intro {
-  max-width: 260px;
+  width: 100%;
+  max-width: 100%;
 }
 
 .footer-intro .footer-brand {
   color: var(--ink);
-  font-size: 22px;
+  font-size: 52px;
+  line-height: 1;
 }
 
 .footer-intro .footer-brand img {
-  width: 27px;
-  height: 27px;
+  width: 60px;
+  height: 60px;
   object-fit: cover;
 }
 
 .footer-intro p {
   margin: 14px 0 0;
-  font-size: 14px;
+  width: 100%;
+  font-size: 18px;
   line-height: 1.55;
   color: #3c4a44;
 }
@@ -2444,9 +2447,8 @@ body:not(.home) .site-footer--scene::before {
   }
 
   .footer-scene {
-    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    column-gap: 48px;
   }
 
   .footer-cols {
