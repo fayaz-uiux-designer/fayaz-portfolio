@@ -1565,6 +1565,13 @@ body.home .site-header {
   background: var(--brand);
 }
 
+@media (max-width: 767px) {
+  .note-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
 @media (max-width: 899px) {
   .approach--notes.is-hanging .note:nth-child(1) .note-shell,
   .approach--notes.is-dropped .note:nth-child(1) .note-shell { animation: hang-a 3.4s ease-in-out infinite; }
