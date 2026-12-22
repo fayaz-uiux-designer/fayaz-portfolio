@@ -2378,7 +2378,6 @@ body:not(.home) .site-footer--scene::before {
 .footer-contact .email-note {
   margin-top: 16px;
   line-height: 1.5;
-  white-space: nowrap;
 }
 
 .footer-contact .email-note a {
