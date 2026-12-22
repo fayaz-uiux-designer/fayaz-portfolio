@@ -2309,7 +2309,7 @@ body:not(.home) .site-footer--scene::before {
 }
 
 .footer-scene {
-  display: grid;
+  display: flex;
   gap: 40px;
 }
 
@@ -2332,8 +2332,8 @@ body:not(.home) .site-footer--scene::before {
 
 .footer-intro p {
   margin: 14px 0 0;
-  width: 100%;
-  font-size: 18px;
+  width: 75%;
+  font-size: 15px;
   line-height: 1.55;
   color: #3c4a44;
 }
@@ -2430,7 +2430,7 @@ body:not(.home) .site-footer--scene::before {
 
 @media (min-width: 700px) {
   .footer-cols {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) max-content;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 32px;
   }
 }
@@ -2452,8 +2452,8 @@ body:not(.home) .site-footer--scene::before {
   }
 
   .footer-cols {
-    justify-self: end;
-    width: min(100%, 760px);
+    justify-self: stretch;
+    width: 100%;
   }
 }
 
